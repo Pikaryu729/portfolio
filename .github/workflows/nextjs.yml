@@ -73,6 +73,13 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      # Vercel serves the database-backed blog and editor. Pages hosts only the static portfolio.
+      - name: Prepare the static portfolio
+        run: |
+          mv src/app/blog "$RUNNER_TEMP/blog-app"
+          mv src/components/blog "$RUNNER_TEMP/blog-components"
+          mv src/lib/blog "$RUNNER_TEMP/blog-lib"
+          mv src/middleware.ts "$RUNNER_TEMP/blog-middleware.ts"
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact
