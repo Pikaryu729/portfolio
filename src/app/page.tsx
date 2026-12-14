@@ -1,13 +1,9 @@
-import HeroSection from "@/components/HeroSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import ContactSection from "@/components/ContactSection";
+import AeroPortfolio from "@/components/aero/AeroPortfolio";
 
 export default function Home() {
   return (
-    <>
-      <HeroSection />
-      <ProjectsSection />
-      <ContactSection />
-    </>
+    <AeroPortfolio
+      resumeUrl={`${process.env.PAGES_BASE_PATH ?? ""}/resume.pdf`}
+    />
   );
 }
